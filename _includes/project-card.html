@@ -8,7 +8,7 @@
       <div class="project-card__media-fallback" aria-label="{{ project.media_alt | default: project.title }}">
         <span class="project-card__media-icon" aria-hidden="true">{{ project.icon | default: "•" }}</span>
         <strong>{{ project.short_title | default: project.title }}</strong>
-        {% if project.metrics %}
+        {% if project.metrics and include.compact != true %}
           <ul>
             {% for metric in project.metrics limit:3 %}
               <li>{{ metric }}</li>
@@ -24,34 +24,34 @@
         <p class="project-card__meta">
           {% if project.venue %}<span>{{ project.venue }}</span>{% endif %}
           {% if project.date %}<span>{{ project.date | date: "%Y" }}</span>{% endif %}
-          {% if project.topic %}<span>{{ project.topic }}</span>{% endif %}
+          {% if project.topic and include.compact != true %}<span>{{ project.topic }}</span>{% endif %}
         </p>
         <h3 class="project-card__title">
           <a href="{{ project.url | prepend: base_path }}">{{ project.short_title | default: project.title }}</a>
         </h3>
       </div>
-      {% if project.badge %}<span class="project-card__badge">{{ project.badge }}</span>{% endif %}
+      {% if project.badge and include.compact != true %}<span class="project-card__badge">{{ project.badge }}</span>{% endif %}
     </div>
     {% if project.one_liner %}
       <p class="project-card__role">{{ project.one_liner }}</p>
     {% elsif project.excerpt %}
       <p class="project-card__role">{{ project.excerpt | markdownify | strip_html }}</p>
     {% endif %}
-    {% if project.role %}
+    {% if project.role and include.compact != true %}
       <p class="project-card__contribution">{{ project.role }}</p>
     {% endif %}
-    {% if project.metrics %}
+    {% if project.metrics and include.compact != true %}
       <ul class="research-metrics" aria-label="Project metrics">
         {% for metric in project.metrics %}
           <li>{{ metric }}</li>
         {% endfor %}
       </ul>
     {% endif %}
-    {% if project.summary %}
+    {% if project.summary and include.compact != true %}
       <p class="project-card__description">{{ project.summary }}</p>
     {% endif %}
-    {% include link-list.html links=project.links label="Project links" %}
-    {% if project.publication %}
+    {% include link-list.html links=project.links label="Project links" limit=include.compact %}
+    {% if project.publication and include.compact != true %}
       <p class="project-card__crosslink"><a href="{{ project.publication | prepend: base_path }}">Related publication</a></p>
     {% endif %}
   </div>

@@ -306,10 +306,6 @@
   padding: 0.75em 0.9em;
   border-left-width: 3px;
   background: #fff;
-
-  .publication-card__title {
-    font-size: $type-size-6;
-  }
 }
 
 .academic-home__timeline {
@@ -526,8 +522,11 @@
 }
 
 .project-card--compact {
+  grid-template-columns: minmax(6.5em, 0.28fr) minmax(0, 1fr);
+  gap: 0.75em;
+
   @include breakpoint($medium) {
-    grid-template-columns: minmax(10em, 0.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(8em, 0.25fr) minmax(0, 1fr);
   }
 }
 
@@ -639,6 +638,92 @@
     color: $gray;
     font-family: $sans-serif;
     font-size: $type-size-5;
+  }
+}
+
+/* Homepage cards share the archive templates but use a denser summary mode. */
+.academic-home {
+  .academic-home__card-list,
+  .academic-home__compact-list {
+    gap: 0.65em;
+  }
+
+  .project-card--compact,
+  .publication-card--compact {
+    margin-bottom: 0;
+    padding: 0.75em 0.85em;
+    border-left-width: 4px;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(#000, 0.055);
+
+    &:hover {
+      transform: none;
+      box-shadow: 0 6px 18px rgba(#000, 0.075);
+    }
+  }
+
+  .project-card--compact {
+    background:
+      linear-gradient(90deg, rgba($info-color, 0.055), transparent 24%),
+      #fff;
+  }
+
+  .publication-card--compact {
+    background:
+      linear-gradient(90deg, rgba($success-color, 0.055), transparent 24%),
+      #fff;
+  }
+
+  .project-card--compact .project-card__media,
+  .project-card--compact .project-card__media-fallback {
+    min-height: 6.5em;
+    border-radius: 6px;
+  }
+
+  .project-card--compact .project-card__media {
+    img,
+    video {
+      min-height: 6.5em;
+    }
+  }
+
+  .project-card--compact .project-card__media-fallback {
+    align-content: center;
+    gap: 0.45em;
+    padding: 0.65em;
+  }
+
+  .project-card--compact .project-card__title,
+  .publication-card--compact .publication-card__title {
+    margin: 0.1em 0 0.25em;
+  }
+
+  .project-card--compact .project-card__role,
+  .publication-card--compact .publication-card__excerpt {
+    margin: 0 0 0.4em;
+    font-size: 0.875em;
+    font-weight: normal;
+    line-height: 1.45;
+  }
+
+  .project-card--compact .project-card__meta,
+  .publication-card--compact .publication-card__meta {
+    margin-bottom: 0.2em;
+    font-size: $type-size-6;
+  }
+
+  .project-card--compact .card-links,
+  .publication-card--compact .card-links {
+    gap: 0.3em;
+    margin-top: 0.4em;
+    margin-bottom: 0;
+    font-size: $type-size-6;
+  }
+
+  .project-card--compact .card-link,
+  .publication-card--compact .card-link {
+    padding: 0.16em 0.48em;
+    box-shadow: none;
   }
 }
 
@@ -761,5 +846,25 @@
 
   .card-link {
     padding: 0.22em 0.5em;
+  }
+
+  .academic-home {
+    .project-card--compact {
+      grid-template-columns: minmax(5.5em, 0.28fr) minmax(0, 1fr);
+      gap: 0.65em;
+      padding: 0.7em;
+    }
+
+    .project-card--compact .project-card__header,
+    .publication-card--compact .publication-card__header {
+      display: block;
+    }
+
+    .project-card--compact .project-card__media,
+    .project-card--compact .project-card__media-fallback,
+    .project-card--compact .project-card__media img,
+    .project-card--compact .project-card__media video {
+      min-height: 5.75em;
+    }
   }
 }

@@ -1,7 +1,11 @@
 {% assign links = include.links %}
+{% assign link_limit = links.size %}
+{% if include.limit %}
+  {% assign link_limit = 3 %}
+{% endif %}
 {% if links %}
   <p class="card-links" aria-label="{{ include.label | default: 'Links' }}">
-    {% for link in links %}
+    {% for link in links limit:link_limit %}
       <a class="card-link card-link--{{ link.type | default: 'link' }}" href="{{ link.url }}">
         {% case link.type %}
           {% when 'paper' %}<span aria-hidden="true">📄</span>
