@@ -3,3 +3,11 @@ _site/
 
 # Auto Claude data directory
 .auto-claude/
+.bundle/
+vendor/bundle/
+.DS_Store
+
+.playwright-mcp/
+
+# Local logo candidates; icon4 is the selected source asset.
+images/icon[1-3].png

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+RUBY_PREFIX="${RUBY_PREFIX:-/opt/homebrew/opt/ruby@3.3}"
+GEM_BIN="/opt/homebrew/lib/ruby/gems/3.3.0/bin"
+
+if [[ ! -x "$RUBY_PREFIX/bin/ruby" ]]; then
+  echo "Ruby 3.3 is not available at $RUBY_PREFIX" >&2
+  echo "Install it with: brew install ruby@3.3" >&2
+  exit 1
+fi
+
+export PATH="$RUBY_PREFIX/bin:$GEM_BIN:$PATH"
+# Keep local Jekyll/GitHub metadata requests from being routed through desktop proxies.
+unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
+exec "$@"
