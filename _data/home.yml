@@ -1,0 +1,76 @@
+intro:
+  headline: "Ph.D. Student in Multimodal AI and AI4Earth"
+  summary: >-
+    I am a Ph.D. student at Fudan University and Shanghai Artificial Intelligence
+    Laboratory, working on multimodal learning, large vision-language systems, and
+    AI agents for Earth science.
+  keywords:
+    - "Multimodal Learning"
+    - "Vision-Language Systems"
+    - "AI4Earth"
+    - "Datasets & Benchmarks"
+  metrics:
+    - icon: "🌍"
+      label: "AI4Earth"
+      value: "Scientific Agents"
+    - icon: "🧠"
+      label: "Multimodal AI"
+      value: "VLMs & MLLMs"
+    - icon: "🧭"
+      label: "Benchmarks"
+      value: "Data & Evaluation"
+  ctas:
+    - label: "Publications"
+      url: "/publications/"
+    - label: "Projects"
+      url: "/projects/"
+    - label: "Google Scholar"
+      url: "https://scholar.google.com/citations?user=0dbY4wUAAAAJ"
+
+bio:
+  - >-
+    I am supervised by Prof. Tao Chen at Fudan University and mentored by Dr. Lei
+    Bai at Shanghai Artificial Intelligence Laboratory.
+  - >-
+    My research builds reusable datasets, benchmarks, and agentic systems that
+    connect real-world perception with scientific workflows.
+  - >-
+    Previously, I obtained my MPhil degree at The Chinese University of Hong Kong
+    (Shenzhen), supervised by Prof. David Zhang Dapeng and Prof. Ruimao Zhang, and
+    my bachelor degree at The Chinese University of Hong Kong. I also spent two
+    years as a computer vision researcher at Tetras.ai, SenseTime Group.
+
+research_pillars:
+  - icon: "🧠"
+    title: "Multimodal Foundation Models"
+    description: "Instruction tuning, evaluation, and extensible benchmarks for large vision-language and multimodal systems."
+    related: "LAMM"
+  - icon: "🧍"
+    title: "Real-world Perception Benchmarks"
+    description: "Large-scale data and benchmarks for robust 3D human perception in unconstrained environments."
+    related: "FreeMan"
+  - icon: "🌍"
+    title: "AI4Earth and Scientific Agents"
+    description: "Agentic systems that support climate-science reasoning, tool use, and iterative scientific workflows."
+    related: "EarthLink"
+
+experience:
+  - period: "2023 — Present"
+    title: "Ph.D. Student, Fudan University & Shanghai AI Lab"
+    detail: "Advisor: Prof. Tao Chen; mentored by Dr. Lei Bai."
+  - period: "2021 — 2023"
+    title: "MPhil, The Chinese University of Hong Kong (Shenzhen)"
+    detail: "Advisors: Prof. David Zhang Dapeng and Prof. Ruimao Zhang."
+  - period: "2020 — 2021"
+    title: "Computer Vision Researcher, Tetras.ai / SenseTime Group"
+    detail: "Low-level vision and applied computer vision research."
+
+service:
+  - "Conference reviewer for CVPR, ICML, and ICLR."
+  - "Journal reviewer for TCSVT and TOMM."
+
+contact:
+  address: "701, Yunjin Road, Xuhui District, Shanghai, China"
+  emails:
+    - "wangjiong@pjlab.org.cn"
+    - "jiongwang23@m.fudan.edu.cn"

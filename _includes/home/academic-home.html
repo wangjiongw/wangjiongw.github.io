@@ -1,0 +1,116 @@
+{% include base_path %}
+{% assign home = site.data.home %}
+
+<section class="academic-home__hero" aria-labelledby="home-heading">
+  <div class="academic-home__hero-copy">
+    <h1 id="home-heading">{{ home.intro.headline }}</h1>
+    <p class="academic-home__summary">{{ home.intro.summary }}</p>
+    <ul class="academic-home__keywords" aria-label="Research keywords">
+      {% for keyword in home.intro.keywords %}
+        <li>{{ keyword }}</li>
+      {% endfor %}
+    </ul>
+    <p class="academic-home__cta-row">
+      {% for cta in home.intro.ctas %}
+        <a class="academic-home__cta" href="{% if cta.url contains '://' %}{{ cta.url }}{% else %}{{ cta.url | prepend: base_path }}{% endif %}">{{ cta.label }}</a>
+      {% endfor %}
+    </p>
+  </div>
+  <div class="academic-home__metric-grid" aria-label="Research highlights">
+    {% for metric in home.intro.metrics %}
+      <article class="academic-home__metric">
+        <span class="academic-home__icon" aria-hidden="true">{{ metric.icon }}</span>
+        <strong>{{ metric.label }}</strong>
+        <span>{{ metric.value }}</span>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="academic-home__section" aria-labelledby="projects-heading">
+  <div class="academic-home__section-title-row">
+    <div>
+      <h2 id="projects-heading">Featured Projects</h2>
+      <p>Research artifacts, systems, datasets, and demos.</p>
+    </div>
+    <a href="{{ '/projects/' | prepend: base_path }}">All projects</a>
+  </div>
+  {% assign featured_projects = site.projects | where: "featured", true | sort: "date" | reverse %}
+  <div class="academic-home__card-list">
+    {% for project in featured_projects %}
+      {% include project-card.html project=project compact=true %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="academic-home__section" aria-labelledby="publications-heading">
+  <div class="academic-home__section-title-row">
+    <div>
+      <h2 id="publications-heading">Selected Publications</h2>
+      <p>Compact publication list with paper, code, data, and project links.</p>
+    </div>
+    <a href="{{ '/publications/' | prepend: base_path }}">All publications</a>
+  </div>
+  {% assign selected_publications = site.publications | where: "selected", true | sort: "date" | reverse %}
+  <div class="academic-home__compact-list">
+    {% for publication in selected_publications limit:5 %}
+      {% include publication-card.html publication=publication compact=true %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="academic-home__section academic-home__section--compact" aria-labelledby="bio-heading">
+  <h2 id="bio-heading">Biography</h2>
+  {% for paragraph in home.bio limit:2 %}
+    <p>{{ paragraph }}</p>
+  {% endfor %}
+</section>
+
+<section class="academic-home__section" aria-labelledby="focus-heading">
+  <h2 id="focus-heading">Research Focus</h2>
+  <div class="academic-home__pillar-list">
+    {% for pillar in home.research_pillars %}
+      <article class="academic-home__pillar">
+        <div class="academic-home__card-head">
+          <span class="academic-home__icon" aria-hidden="true">{{ pillar.icon }}</span>
+          <p class="academic-home__pillar-related">{{ pillar.related }}</p>
+        </div>
+        <h3>{{ pillar.title }}</h3>
+        <p>{{ pillar.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="academic-home__section" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Research Trajectory</h2>
+  <div class="academic-home__timeline">
+    {% for item in home.experience %}
+      <article>
+        <p class="academic-home__period">{{ item.period }}</p>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.detail }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="academic-home__section academic-home__section--contact" aria-labelledby="service-heading">
+  <div>
+    <h2 id="service-heading">Community Service</h2>
+    <ul>
+      {% for item in home.service %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <p>Address: {{ home.contact.address }}</p>
+    <p>Email:
+      {% for email in home.contact.emails %}
+        <a href="mailto:{{ email }}">{{ email }}</a>{% unless forloop.last %} / {% endunless %}
+      {% endfor %}
+    </p>
+  </div>
+</section>
