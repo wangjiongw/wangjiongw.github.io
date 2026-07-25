@@ -1,0 +1,40 @@
+{% include base_path %}
+{% assign publication = include.publication | default: post %}
+<article class="publication-card{% if include.compact %} publication-card--compact{% endif %}{% if publication.selected %} publication-card--selected{% endif %}">
+  <div class="publication-card__header">
+    {% if publication.icon %}<span class="publication-card__icon" aria-hidden="true">{{ publication.icon }}</span>{% endif %}
+    <div>
+      <p class="publication-card__meta">
+        {% if publication.venue %}<span>{{ publication.venue }}</span>{% endif %}
+        {% if publication.date %}<span>{{ publication.date | date: "%Y" }}</span>{% endif %}
+        {% if publication.topic %}<span>{{ publication.topic }}</span>{% endif %}
+      </p>
+      <h3 class="publication-card__title">
+        <a href="{{ publication.url | prepend: base_path }}">{% if include.compact and publication.short_title %}{{ publication.short_title }}{% else %}{{ publication.title }}{% endif %}</a>
+      </h3>
+    </div>
+    {% if publication.badge %}<span class="publication-card__badge">{{ publication.badge }}</span>{% endif %}
+  </div>
+  {% if publication.one_liner %}
+    <p class="publication-card__excerpt">{{ publication.one_liner }}</p>
+  {% elsif publication.excerpt and include.compact != true %}
+    <p class="publication-card__excerpt">{{ publication.excerpt | markdownify | strip_html }}</p>
+  {% endif %}
+  {% if publication.authors and include.compact != true %}
+    <p class="publication-card__authors">{{ publication.authors }}</p>
+  {% endif %}
+  {% if publication.role %}
+    <p class="publication-card__contribution">{{ publication.role }}</p>
+  {% endif %}
+  {% if publication.metrics and include.compact != true %}
+    <ul class="research-metrics" aria-label="Publication highlights">
+      {% for metric in publication.metrics %}
+        <li>{{ metric }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% include link-list.html links=publication.links label="Publication links" %}
+  {% if publication.project %}
+    <p class="publication-card__crosslink"><a href="{{ publication.project | prepend: base_path }}">Related project</a></p>
+  {% endif %}
+</article>

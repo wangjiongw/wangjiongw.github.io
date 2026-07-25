@@ -5,12 +5,24 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{https://scholar.google.com/citations?user=0dbY4wUAAAAJ}}">my Google Scholar profile</a>.</u>
-{% endif %}
-
 {% include base_path %}
 
-{% for post in site.publications reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% if site.author.googlescholar %}
+  <p class="page__lead">Selected publications, datasets, benchmarks, and project links. Full citation history is available on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
+{% else %}
+  <p class="page__lead">Selected publications, datasets, benchmarks, and project links.</p>
+{% endif %}
+
+<section class="publication-archive" aria-labelledby="publications-heading">
+  <h2 id="publications-heading">Publications</h2>
+  {% assign all_publications = site.publications | sort: "date" | reverse %}
+  {% assign current_year = "" %}
+  {% for publication in all_publications %}
+    {% assign publication_year = publication.date | date: "%Y" %}
+    {% if publication_year != current_year %}
+      {% assign current_year = publication_year %}
+      <h3 class="research-year">{{ current_year }}</h3>
+    {% endif %}
+    {% include publication-card.html publication=publication %}
+  {% endfor %}
+</section>

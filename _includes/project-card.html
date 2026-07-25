@@ -1,0 +1,58 @@
+{% include base_path %}
+{% assign project = include.project | default: post %}
+<article class="project-card{% if include.compact %} project-card--compact{% endif %}{% if project.featured %} project-card--featured{% endif %}">
+  <div class="project-card__media">
+    {% if project.thumbnail %}
+      <img src="{{ project.thumbnail | prepend: base_path }}" alt="{{ project.media_alt | default: project.title }}">
+    {% else %}
+      <div class="project-card__media-fallback" aria-label="{{ project.media_alt | default: project.title }}">
+        <span class="project-card__media-icon" aria-hidden="true">{{ project.icon | default: "•" }}</span>
+        <strong>{{ project.short_title | default: project.title }}</strong>
+        {% if project.metrics %}
+          <ul>
+            {% for metric in project.metrics limit:3 %}
+              <li>{{ metric }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+  <div class="project-card__body">
+    <div class="project-card__header">
+      <div>
+        <p class="project-card__meta">
+          {% if project.venue %}<span>{{ project.venue }}</span>{% endif %}
+          {% if project.date %}<span>{{ project.date | date: "%Y" }}</span>{% endif %}
+          {% if project.topic %}<span>{{ project.topic }}</span>{% endif %}
+        </p>
+        <h3 class="project-card__title">
+          <a href="{{ project.url | prepend: base_path }}">{{ project.short_title | default: project.title }}</a>
+        </h3>
+      </div>
+      {% if project.badge %}<span class="project-card__badge">{{ project.badge }}</span>{% endif %}
+    </div>
+    {% if project.one_liner %}
+      <p class="project-card__role">{{ project.one_liner }}</p>
+    {% elsif project.excerpt %}
+      <p class="project-card__role">{{ project.excerpt | markdownify | strip_html }}</p>
+    {% endif %}
+    {% if project.role %}
+      <p class="project-card__contribution">{{ project.role }}</p>
+    {% endif %}
+    {% if project.metrics %}
+      <ul class="research-metrics" aria-label="Project metrics">
+        {% for metric in project.metrics %}
+          <li>{{ metric }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if project.summary %}
+      <p class="project-card__description">{{ project.summary }}</p>
+    {% endif %}
+    {% include link-list.html links=project.links label="Project links" %}
+    {% if project.publication %}
+      <p class="project-card__crosslink"><a href="{{ project.publication | prepend: base_path }}">Related publication</a></p>
+    {% endif %}
+  </div>
+</article>

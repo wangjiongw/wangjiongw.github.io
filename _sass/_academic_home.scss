@@ -1,0 +1,765 @@
+/* ===========================================================================
+   Academic homepage, project, and publication refinements
+   ========================================================================== */
+
+.academic-home {
+  .academic-home__section {
+    margin-bottom: 2.35em;
+  }
+
+  .academic-home__section--compact {
+    margin-bottom: 2em;
+  }
+
+  h2 {
+    margin-top: 1.2em;
+  }
+}
+
+.academic-home__hero {
+  display: grid;
+  gap: 1.2em;
+  margin-bottom: 2.25em;
+  padding: 1.35em 1.5em;
+  border: 1px solid $border-color;
+  border-left: 5px solid $primary-color;
+  border-radius: $border-radius;
+  background:
+    radial-gradient(circle at 92% 12%, rgba($info-color, 0.13), transparent 28%),
+    linear-gradient(135deg, mix(#fff, $lighter-gray, 82%), #fff);
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(0, 1.8fr) minmax(13em, 0.9fr);
+    align-items: center;
+  }
+
+  h1 {
+    margin: 0.05em 0 0.35em;
+    font-size: $type-size-3;
+    line-height: 1.2;
+  }
+}
+
+.project-card__meta,
+.publication-card__meta,
+.academic-home__pillar-related,
+.academic-home__period {
+  margin: 0;
+  color: $primary-color;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.academic-home__summary {
+  margin-bottom: 0.8em;
+  font-size: $type-size-5;
+}
+
+.academic-home__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.2em 0.55em;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    background: #fff;
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+  }
+}
+
+.academic-home__metric-grid {
+  display: grid;
+  gap: 0.65em;
+}
+
+.academic-home__metric {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 0.55em;
+  align-items: center;
+  padding: 0.65em 0.75em;
+  border: 1px solid rgba($border-color, 0.9);
+  border-radius: $border-radius;
+  background: rgba(#fff, 0.78);
+  box-shadow: 0 0.35em 1.2em rgba(#000, 0.035);
+
+  strong {
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+  }
+
+  span:last-child {
+    grid-column: 2;
+    color: $gray;
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+  }
+}
+
+.academic-home__icon,
+.project-card__icon,
+.publication-card__icon {
+  display: inline-grid;
+  width: 2em;
+  height: 2em;
+  place-items: center;
+  border: 1px solid mix($primary-color, #fff, 18%);
+  border-radius: 50%;
+  background: mix($primary-color, #fff, 7%);
+  line-height: 1;
+}
+
+.academic-home__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55em;
+  margin-bottom: 0;
+}
+
+.academic-home__cta {
+  display: inline-block;
+  padding: 0.45em 0.75em;
+  border: 1px solid $primary-color;
+  border-radius: $border-radius;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  font-weight: bold;
+  text-decoration: none;
+
+  &:hover {
+    background: $primary-color;
+    color: #fff;
+  }
+}
+
+.academic-home__section-title-row {
+  display: flex;
+  gap: 1em;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 0.85em;
+  border-bottom: 1px solid $border-color;
+
+  h2 {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+
+  p {
+    margin: 0.25em 0 0.55em;
+    color: $gray;
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+  }
+
+  a {
+    margin-bottom: 0.55em;
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+    white-space: nowrap;
+  }
+}
+
+.academic-home__pillar-list,
+.academic-home__card-list,
+.project-archive,
+.publication-archive,
+.academic-home__compact-list {
+  display: grid;
+  gap: 1em;
+}
+
+.academic-home__pillar-list {
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.academic-home__pillar,
+.project-card,
+.publication-card {
+  padding: 1em 1.1em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background: mix(#fff, $lighter-gray, 78%);
+
+  h3 {
+    margin: 0.15em 0 0.35em;
+    font-size: $type-size-5;
+    line-height: 1.3;
+  }
+
+  p {
+    margin-bottom: 0.55em;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.academic-home__pillar {
+  background: linear-gradient(180deg, #fff, mix(#fff, $lighter-gray, 76%));
+}
+
+.academic-home__card-head,
+.project-card__header,
+.publication-card__header {
+  display: flex;
+  gap: 0.65em;
+  align-items: flex-start;
+}
+
+.project-card,
+.publication-card {
+  position: relative;
+}
+
+.project-card {
+  border-left: 4px solid $info-color;
+}
+
+.publication-card {
+  border-left: 4px solid $success-color;
+}
+
+.project-card--featured::after,
+.publication-card--selected::after {
+  position: absolute;
+  top: 0.85em;
+  right: 0.85em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: $primary-color;
+  content: "";
+}
+
+.project-card__header,
+.publication-card__header {
+  padding-right: 1.3em;
+}
+
+.project-card__header > div,
+.publication-card__header > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.project-card__meta,
+.publication-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 0.65em;
+}
+
+.project-card__title,
+.publication-card__title {
+  margin-top: 0.15em;
+}
+
+.project-card__role,
+.publication-card__excerpt {
+  font-weight: bold;
+}
+
+.project-card__description {
+  color: $text-color;
+}
+
+.project-card__badge,
+.publication-card__badge {
+  flex: 0 0 auto;
+  padding: 0.15em 0.45em;
+  border: 1px solid mix($primary-color, #fff, 32%);
+  border-radius: 999px;
+  color: $primary-color;
+  background: #fff;
+  font-family: $sans-serif;
+  font-size: $type-size-7;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.project-card__links,
+.publication-card__links,
+.card-links {
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+}
+
+.project-card--compact .project-card__role,
+.publication-card--compact .card-links {
+  margin-top: 0.45em;
+}
+
+.publication-card--compact {
+  padding: 0.75em 0.9em;
+  border-left-width: 3px;
+  background: #fff;
+
+  .publication-card__title {
+    font-size: $type-size-6;
+  }
+}
+
+.academic-home__timeline {
+  display: grid;
+  gap: 1em;
+}
+
+.academic-home__timeline article {
+  padding-left: 1em;
+  border-left: 3px solid $border-color;
+
+  h3 {
+    margin: 0.15em 0 0.2em;
+    font-size: $type-size-5;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.academic-home__section--contact {
+  display: grid;
+  gap: 1.25em;
+
+  @include breakpoint($medium) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.page__lead {
+  font-size: $type-size-5;
+}
+
+@media (max-width: 480px) {
+  .academic-home__hero {
+    padding: 1em;
+  }
+
+  .academic-home__section-title-row {
+    display: block;
+  }
+
+  .project-card__header,
+  .publication-card__header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .project-card__badge,
+  .publication-card__badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+.card-link {
+  display: inline-flex;
+  gap: 0.25em;
+  align-items: center;
+  padding: 0.12em 0.45em;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  background: #fff;
+  text-decoration: none;
+}
+
+.project-card__crosslink,
+.publication-card__crosslink {
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+}
+
+/* Stronger card treatment for project/publication archives.
+   The previous style was intentionally subtle but looked too much like a list. */
+.project-archive,
+.publication-archive {
+  gap: 1.15em;
+  margin-top: 1.1em;
+}
+
+.project-card,
+.publication-card {
+  overflow: hidden;
+  margin-bottom: 1.05em;
+  padding: 1.1em 1.2em;
+  border: 1px solid mix($gray, #fff, 28%);
+  border-left-width: 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(#000, 0.075);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: mix($primary-color, #fff, 42%);
+    box-shadow: 0 14px 34px rgba(#000, 0.11);
+  }
+}
+
+.project-card {
+  background:
+    linear-gradient(90deg, rgba($info-color, 0.08), transparent 32%),
+    #fff;
+}
+
+.publication-card {
+  background:
+    linear-gradient(90deg, rgba($success-color, 0.08), transparent 32%),
+    #fff;
+}
+
+.project-card__header,
+.publication-card__header {
+  align-items: flex-start;
+  padding-right: 0;
+}
+
+.project-card__icon,
+.publication-card__icon {
+  width: 2.35em;
+  height: 2.35em;
+  border-color: mix($primary-color, #fff, 30%);
+  background: #fff;
+  box-shadow: inset 0 0 0 3px mix($lighter-gray, #fff, 55%);
+  font-size: 1.05em;
+}
+
+.project-card__title,
+.publication-card__title {
+  margin-bottom: 0.35em;
+
+  a {
+    color: $dark-gray;
+    text-decoration: none;
+    border-bottom: 0;
+
+    &:hover {
+      color: $info-color;
+      text-decoration: underline;
+    }
+  }
+}
+
+.project-card__meta span,
+.publication-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08em 0.45em;
+  border: 1px solid mix($gray, #fff, 22%);
+  border-radius: 999px;
+  background: rgba(#fff, 0.78);
+}
+
+.project-card__badge,
+.publication-card__badge {
+  border-color: mix($primary-color, #fff, 40%);
+  color: #fff;
+  background: $primary-color;
+  box-shadow: 0 4px 12px rgba(#000, 0.12);
+}
+
+.card-links {
+  margin-top: 0.8em;
+}
+
+.card-link {
+  padding: 0.24em 0.62em;
+  border-color: mix($info-color, #fff, 35%);
+  color: mix($info-color, $dark-gray, 72%);
+  background: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(#000, 0.045);
+
+  &:hover {
+    border-color: $info-color;
+    background: mix($info-color, #fff, 10%);
+    text-decoration: none;
+  }
+}
+
+.project-card__crosslink a,
+.publication-card__crosslink a {
+  display: inline-flex;
+  margin-top: 0.35em;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media (min-width: 48em) {
+  .project-archive,
+  .publication-archive {
+    gap: 1.25em;
+  }
+}
+
+/* Research artifact layout
+   -------------------------------------------------------------------------- */
+
+.project-card {
+  display: grid;
+  gap: 1em;
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(12.5em, 0.42fr) minmax(0, 1fr);
+  }
+}
+
+.project-card--compact {
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(10em, 0.35fr) minmax(0, 1fr);
+  }
+}
+
+.project-card__media {
+  min-height: 10em;
+  overflow: hidden;
+  border: 1px solid mix($gray, #fff, 22%);
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba($info-color, 0.12), rgba($success-color, 0.11)),
+    #fff;
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 10em;
+    object-fit: cover;
+  }
+}
+
+.project-card__media-fallback {
+  display: grid;
+  min-height: 10em;
+  align-content: space-between;
+  gap: 0.75em;
+  padding: 0.95em;
+  font-family: $sans-serif;
+
+  strong {
+    color: $dark-gray;
+    font-size: $type-size-5;
+    line-height: 1.2;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.16em 0.48em;
+    border: 1px solid rgba($primary-color, 0.18);
+    border-radius: 999px;
+    background: rgba(#fff, 0.78);
+    color: $dark-gray;
+    font-size: $type-size-7;
+    font-weight: bold;
+  }
+}
+
+.project-card__media-icon {
+  display: inline-grid;
+  width: 2.35em;
+  height: 2.35em;
+  place-items: center;
+  border: 1px solid rgba($primary-color, 0.2);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.project-card__body,
+.publication-card {
+  min-width: 0;
+}
+
+.project-card__contribution,
+.publication-card__contribution,
+.publication-card__authors {
+  color: mix($text-color, $gray, 72%);
+  font-size: $type-size-6;
+}
+
+.project-card__contribution,
+.publication-card__contribution {
+  border-left: 3px solid mix($primary-color, #fff, 36%);
+  padding-left: 0.7em;
+  font-family: $sans-serif;
+}
+
+.research-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.55em 0 0.8em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.2em 0.58em;
+    border: 1px solid mix($primary-color, #fff, 70%);
+    border-radius: 999px;
+    background: mix($success-color, #fff, 7%);
+    color: mix($primary-color, $dark-gray, 54%);
+    font-family: $sans-serif;
+    font-size: $type-size-7;
+    font-weight: bold;
+  }
+}
+
+.publication-archive {
+  .research-year {
+    margin: 1.4em 0 0.2em;
+    color: $gray;
+    font-family: $sans-serif;
+    font-size: $type-size-5;
+  }
+}
+
+.research-detail {
+  display: grid;
+  gap: 1em;
+  margin-bottom: 1.35em;
+  padding: 1em;
+  border: 1px solid mix($gray, #fff, 28%);
+  border-radius: 12px;
+  background:
+    linear-gradient(135deg, rgba($info-color, 0.08), rgba($success-color, 0.08)),
+    #fff;
+  box-shadow: 0 10px 26px rgba(#000, 0.06);
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(12em, 0.35fr) minmax(0, 1fr);
+  }
+}
+
+.research-detail__media {
+  overflow: hidden;
+  border-radius: 9px;
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    max-height: 18em;
+    object-fit: cover;
+  }
+}
+
+.research-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0 0 0.55em;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  font-weight: bold;
+  text-transform: uppercase;
+
+  span {
+    padding: 0.1em 0.5em;
+    border: 1px solid mix($gray, #fff, 24%);
+    border-radius: 999px;
+    background: #fff;
+  }
+}
+
+.research-detail__lead {
+  font-weight: bold;
+}
+
+.research-detail__crosslink {
+  margin-bottom: 0;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  font-weight: bold;
+}
+
+.page__lead {
+  max-width: 44em;
+  color: mix($text-color, $gray, 82%);
+  line-height: 1.55;
+}
+
+.site-brand {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.site-brand__mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .site-brand__mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .academic-home {
+    .academic-home__section {
+      margin-bottom: 1.65em;
+    }
+  }
+
+  .academic-home__hero {
+    margin-bottom: 1.45em;
+
+    h1 {
+      font-size: $type-size-4;
+    }
+  }
+
+  .project-card,
+  .publication-card {
+    padding: 0.85em;
+    border-radius: 10px;
+  }
+
+  .project-card__media,
+  .project-card__media-fallback {
+    min-height: 8em;
+  }
+
+  .project-card__description {
+    display: none;
+  }
+
+  .publication-card__authors {
+    display: none;
+  }
+
+  .card-link {
+    padding: 0.22em 0.5em;
+  }
+}

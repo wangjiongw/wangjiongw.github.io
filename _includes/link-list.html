@@ -1,0 +1,19 @@
+{% assign links = include.links %}
+{% if links %}
+  <p class="card-links" aria-label="{{ include.label | default: 'Links' }}">
+    {% for link in links %}
+      <a class="card-link card-link--{{ link.type | default: 'link' }}" href="{{ link.url }}">
+        {% case link.type %}
+          {% when 'paper' %}<span aria-hidden="true">📄</span>
+          {% when 'project' %}<span aria-hidden="true">↗</span>
+          {% when 'code' %}<span aria-hidden="true">⌘</span>
+          {% when 'data' %}<span aria-hidden="true">▣</span>
+          {% when 'demo' %}<span aria-hidden="true">▶</span>
+          {% when 'model' %}<span aria-hidden="true">◇</span>
+          {% else %}<span aria-hidden="true">•</span>
+        {% endcase %}
+        {{ link.label }}
+      </a>
+    {% endfor %}
+  </p>
+{% endif %}
