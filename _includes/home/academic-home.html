@@ -93,22 +93,12 @@
   </div>
 </section>
 
-<section class="academic-home__section academic-home__section--contact" aria-labelledby="service-heading">
-  <div>
-    <h2 id="service-heading">Community Service</h2>
-    <ul>
-      {% for item in home.service %}
-        <li>{{ item }}</li>
-      {% endfor %}
-    </ul>
-  </div>
-  <div aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Contact</h2>
-    <p>Address: {{ home.contact.address }}</p>
-    <p>Email:
-      {% for email in home.contact.emails %}
-        <a href="mailto:{{ email }}">{{ email }}</a>{% unless forloop.last %} / {% endunless %}
-      {% endfor %}
-    </p>
-  </div>
+<section class="academic-home__section academic-home__section--compact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact</h2>
+  <p>Address: {{ home.contact.address }}</p>
+  <p>Email:
+    {% for email in home.contact.emails %}
+      <a href="mailto:{{ email }}">{{ email }}</a>{% unless forloop.last %} / {% endunless %}
+    {% endfor %}
+  </p>
 </section>
