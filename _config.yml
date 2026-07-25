@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Jiong WANG's Page"
 title_separator          : "-"
 name                     : &name "Jiong WANG"
-description              : &description "Research Intern @ Shanghai AI Lab"
+description              : &description "Ph.D. student in multimodal AI, vision-language systems, and AI4Earth"
 url                      : https://wangjiongw.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "wangjiongw.github.io"
@@ -62,7 +62,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
+og_image                 : "brand/wang-cat-og.png" # Open Graph/Twitter default site image
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
