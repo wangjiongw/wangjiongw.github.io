@@ -11,7 +11,7 @@ icon: "🌍"
 selected: true
 badge: "Current Focus"
 one_liner: "Self-evolving AI agent for climate-science workflows."
-authors: "Jiong Wang et al."
+authors: "Zijie Guo, Jiong Wang, Fenghua Ling, Wangxu Wei, Xiaoyu Yue, Zhe Jiang, Wanghan Xu, Jing-Jia Luo, Lijing Cheng, Yoo-Geun Ham, Fengfei Song, Pierre Gentine, Toshio Yamagata, Ben Fei, Wenlong Zhang, Xinyu Gu, Chao Li, Yaqiang Wang, Tao Chen, Wanli Ouyang, Bowen Zhou, Lei Bai"
 role: "Agent workflow design and climate-science reasoning evaluation."
 metrics:
   - "AI4Earth"

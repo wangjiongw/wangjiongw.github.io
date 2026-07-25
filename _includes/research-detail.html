@@ -20,7 +20,7 @@
         {% if item.topic %}<span>{{ item.topic }}</span>{% endif %}
       </p>
       {% if item.one_liner %}<p class="research-detail__lead">{{ item.one_liner }}</p>{% endif %}
-      {% if item.authors %}<p><strong>Authors:</strong> {{ item.authors }}</p>{% endif %}
+      {% if item.authors %}<p><strong>Authors:</strong> {% include author-list.html authors=item.authors %}</p>{% endif %}
       {% if item.role %}<p><strong>My role:</strong> {{ item.role }}</p>{% endif %}
       {% if item.metrics %}
         <ul class="research-metrics" aria-label="Highlights">

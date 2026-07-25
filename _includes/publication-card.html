@@ -21,7 +21,7 @@
     <p class="publication-card__excerpt">{{ publication.excerpt | markdownify | strip_html }}</p>
   {% endif %}
   {% if publication.authors and include.compact != true %}
-    <p class="publication-card__authors">{{ publication.authors }}</p>
+    <p class="publication-card__authors">{% include author-list.html authors=publication.authors %}</p>
   {% endif %}
   {% if publication.role and include.compact != true %}
     <p class="publication-card__contribution">{{ publication.role }}</p>
