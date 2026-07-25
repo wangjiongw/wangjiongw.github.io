@@ -1,5 +1,8 @@
 # main links links
 main:
+  - title: "Home"
+    url: /
+
   - title: "Publications"
     url: /publications/
 
@@ -18,7 +21,7 @@ main:
   # - title: "Blog Posts"
   #   url: /year-archive/
     
-  - title: "CV"
+  - title: "Resume"
     url: /cv/
     
   # - title: "Guide"
