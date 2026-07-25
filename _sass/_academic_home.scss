@@ -902,6 +902,31 @@
 }
 
 .publication-archive {
+  .publication-archive__heading {
+    display: flex;
+    gap: 0.65em;
+    align-items: baseline;
+    margin-bottom: 0.2em;
+    border-bottom: 1px solid $border-color;
+
+    h1 {
+      margin: 0;
+      padding-bottom: 0.35em;
+      font-size: $type-size-3;
+    }
+
+    span {
+      color: mix($gray, #fff, 72%);
+    }
+
+    a {
+      font-family: $sans-serif;
+      font-size: $type-size-5;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  }
+
   .research-year {
     margin: 1.4em 0 0.2em;
     color: $gray;
