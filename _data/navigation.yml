@@ -1,28 +1,8 @@
-# main links links
+# Primary site navigation (Streamlined 3-page IA)
 main:
   - title: "Home"
     url: /
-
-  - title: "Publications"
-    url: /publications/
-
-  # - title: "Talks"
-  #   url: /talks/    
-  
-  - title: "Projects"
-    url: /projects/
-
-  # - title: "Teaching"
-  #   url: /teaching/    
-    
-  # - title: "Portfolio"
-  #   url: /portfolio/
-        
-  # - title: "Blog Posts"
-  #   url: /year-archive/
-    
-  - title: "Resume"
+  - title: "Research"
+    url: /research/
+  - title: "CV"
     url: /cv/
-    
-  # - title: "Guide"
-  #   url: /markdown/

@@ -1,76 +1,179 @@
+status:
+  active: true
+  badge: "Ph.D. Candidate · Expected 2027"
+  text: "Open to Research Scientist & AI Agent roles"
+
 intro:
-  headline: "Ph.D. Student in Multimodal AI and AI4Earth"
-  summary: >-
-    I am a Ph.D. student at Fudan University and Shanghai Artificial Intelligence
-    Laboratory, working on multimodal learning, large vision-language systems, and
-    AI agents for Earth science.
-  keywords:
-    - "Multimodal Learning"
-    - "Vision-Language Systems"
-    - "AI4Earth"
-    - "Datasets & Benchmarks"
-  metrics:
-    - icon: "🌍"
-      label: "AI4Earth"
-      value: "Scientific Agents"
-    - icon: "🧠"
-      label: "Multimodal AI"
-      value: "VLMs & MLLMs"
-    - icon: "🧭"
-      label: "Benchmarks"
-      value: "Data & Evaluation"
-  ctas:
-    - label: "Publications"
-      url: "/publications/"
-    - label: "Projects"
-      url: "/projects/"
-    - label: "Google Scholar"
-      url: "https://scholar.google.com/citations?user=0dbY4wUAAAAJ"
+  name: "Jiong Wang"
+  statement: >-
+    Making AI agents <em>orchestrate knowledge</em>, <em>evolve from experience</em>,
+    and close verifiable research loops.
+  about:
+    - >-
+      I am a final-stage Ph.D. candidate jointly at Fudan University (advised by Prof. Tao Chen)
+      and <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">Shanghai AI Laboratory</a>
+      (mentored by <a href="http://leibai.site/" target="_blank" rel="noopener">Dr. Lei Bai</a>).
+      My work spans scientific knowledge orchestration, multimodal foundation models, and real-world
+      benchmarks—validated on complex workflows in AI4Science and Earth science.
+    - >-
+      Previously, I completed my M.Phil. at CUHK-Shenzhen and B.S. at CUHK, and built computer vision
+      and 3D perception systems at SenseTime Research and Tencent Turing Lab.
+  topics:
+    - label: "Agentic Systems & RAG"
+      filter: "agents"
+    - label: "Multimodal LLMs"
+      filter: "multimodal"
+    - label: "3D Perception & Benchmarks"
+      filter: "perception"
 
-bio:
-  - >-
-    I am supervised by Prof. Tao Chen at Fudan University and mentored by Dr. Lei
-    Bai at Shanghai Artificial Intelligence Laboratory.
-  - >-
-    My research builds reusable datasets, benchmarks, and agentic systems that
-    connect real-world perception with scientific workflows.
-  - >-
-    Previously, I obtained my MPhil degree at The Chinese University of Hong Kong
-    (Shenzhen), supervised by Prof. David Zhang Dapeng and Prof. Ruimao Zhang, and
-    my bachelor degree at The Chinese University of Hong Kong. I also spent two
-    years as a computer vision researcher at Tetras.ai, SenseTime Group.
+affiliations:
+  - name: "Fudan University"
+    logo: "/images/institutions/fudan.svg"
+    style: "square"
+  - name: "Shanghai AI Laboratory"
+    logo: "/images/institutions/shanghai-ai-lab.webp"
+    style: "shlab"
+  - name: "CUHK-Shenzhen"
+    logo: "/images/institutions/cuhk-shenzhen.png"
+    style: "wide"
+  - name: "CUHK"
+    logo: "/images/institutions/cuhk.jpg"
+    style: "cuhk"
+  - name: "Tencent Turing Lab"
+    logo: "/images/institutions/tencent.png"
+    style: "medium"
+  - name: "SenseTime"
+    logo: "/images/institutions/sensetime.png"
+    style: "medium"
 
-research_pillars:
-  - icon: "🧠"
-    title: "Multimodal Foundation Models"
-    description: "Instruction tuning, evaluation, and extensible benchmarks for large vision-language and multimodal systems."
-    related: "LAMM"
-  - icon: "🧍"
-    title: "Real-world Perception Benchmarks"
-    description: "Large-scale data and benchmarks for robust 3D human perception in unconstrained environments."
-    related: "FreeMan"
-  - icon: "🌍"
-    title: "AI4Earth and Scientific Agents"
-    description: "Agentic systems that support climate-science reasoning, tool use, and iterative scientific workflows."
-    related: "EarthLink"
+news:
+  - date: "2026.12"
+    text: "Approaching Ph.D. graduation (Expected 2027) and exploring industrial Research Scientist & AI Agent roles."
+    link_label: "CV"
+    link_url: "/cv/"
+  - date: "2026.07"
+    text: "Co-authored AutoSupervision, benchmarking evidence-grounded revision verification over 56K Nature Communications articles."
+    link_label: "arXiv"
+    link_url: "https://arxiv.org/abs/2607.27845"
+  - date: "2026.06"
+    text: "Released Agents-K1, an agent-native scientific knowledge graph pipeline and 4B GRPO extraction model."
+    link_label: "Model"
+    link_url: "https://huggingface.co/InternScience/Agents-K1"
+  - date: "2025.07"
+    text: "Launched EarthLink, a self-evolving multi-agent copilot for climate science over 5+ PB of Earth archives."
+    link_label: "Live Demo"
+    link_url: "https://earthlink.intern-ai.org.cn/"
+  - date: "2024.06"
+    text: "FreeMan (11M-frame real-world 3D human pose benchmark) published at CVPR 2024 as first author."
+    link_label: "Project"
+    link_url: "https://wangjiongw.github.io/freeman/"
 
-experience:
-  - period: "2023 — Present"
-    title: "Ph.D. Student, Fudan University & Shanghai AI Lab"
-    detail: "Advisor: Prof. Tao Chen; mentored by Dr. Lei Bai."
-  - period: "2021 — 2023"
-    title: "MPhil, The Chinese University of Hong Kong (Shenzhen)"
-    detail: "Advisors: Prof. David Zhang Dapeng and Prof. Ruimao Zhang."
-  - period: "2020 — 2021"
-    title: "Computer Vision Researcher, Tetras.ai / SenseTime Group"
-    detail: "Low-level vision and applied computer vision research."
+selected_works:
+  - slug: "earthlink"
+    category: "agents"
+    title: "EarthLink"
+    subtitle: "A Self-Evolving AI Agent System for Climate Science"
+    venue: "arXiv 2025"
+    venue_accent: false
+    role_badge: "Core Contributor · 2nd Author"
+    short_authors: "Z. Guo, <strong>Jiong Wang</strong>, F. Ling, W. Wei, X. Yue, ... , L. Bai"
+    highlight: "Built the scientific knowledge base, literature-and-experience RAG optimization, modular multi-agent baselines, and L4 paper-reproduction validation for an autonomous copilot operating across 5+ PB of Earth data."
+    image: "/images/editorial/earthlink.jpg"
+    image_alt: "Warm editorial illustration of EarthLink climate agent feedback loops"
+    detail_url: "/publication/2026-02-16-EarthLink"
+    links:
+      - label: "Paper"
+        url: "https://arxiv.org/abs/2507.17311"
+      - label: "Live Demo"
+        url: "https://earthlink.intern-ai.org.cn/"
+      - label: "Project"
+        url: "https://www.openearthlab.com/EarthLink/"
+
+  - slug: "agents-k1"
+    category: "agents"
+    title: "Agents-K1"
+    subtitle: "Towards Agent-native Knowledge Orchestration"
+    venue: "arXiv 2026"
+    venue_accent: false
+    role_badge: "Co-author"
+    short_authors: "Z. Cao, B. Zhan, J. Shi, <strong>Jiong Wang</strong>, ... , L. Bai"
+    highlight: "Transforms 2.46M raw scientific papers into structured multimodal knowledge graphs (Scholar-KG) via a 4B GRPO-trained extraction backbone and tri-source agent retrieval CLI."
+    image: "/images/editorial/agents-k1.jpg"
+    image_alt: "Warm editorial illustration of scientific manuscripts dissolving into a knowledge graph"
+    detail_url: "/publication/agents-k1"
+    links:
+      - label: "Paper"
+        url: "https://arxiv.org/abs/2606.13669"
+      - label: "4B Model"
+        url: "https://huggingface.co/InternScience/Agents-K1"
+
+  - slug: "freeman"
+    category: "perception"
+    title: "FreeMan"
+    subtitle: "Benchmarking 3D Human Pose Estimation in the Wild"
+    venue: "CVPR 2024"
+    venue_accent: true
+    role_badge: "First Author"
+    short_authors: "<strong>Jiong Wang</strong>, F. Yang, B. Li, W. Gou, ... , R. Zhang"
+    highlight: "Led the synchronized 8-camera real-world capture rig, semi-automated annotation & error-detection pipeline, and cross-dataset evaluation suite spanning 11M frames across 40 subjects and 10 natural scenes."
+    image: "/images/editorial/freeman.jpg"
+    image_alt: "Warm editorial illustration of a 3D human figure captured by multi-view frames"
+    detail_url: "/publication/2023-09-10-FreeMan"
+    links:
+      - label: "CVPR"
+        url: "https://openaccess.thecvf.com/content/CVPR2024/html/Wang_FreeMan_Towards_Benchmarking_3D_Human_Pose_Estimation_under_Real-World_Conditions_CVPR_2024_html"
+      - label: "Project"
+        url: "https://wangjiongw.github.io/freeman/"
+      - label: "Code"
+        url: "https://github.com/wangjiongw/FreeMan_API"
+      - label: "Dataset"
+        url: "https://huggingface.co/datasets/wjwow/FreeMan"
+
+  - slug: "lamm"
+    category: "multimodal"
+    title: "LAMM"
+    subtitle: "Language-Assisted 2D + 3D Multimodal Instruction Tuning"
+    venue: "NeurIPS 2023"
+    venue_accent: true
+    role_badge: "Core Contributor · 2nd Author"
+    short_authors: "Z. Yin, <strong>Jiong Wang</strong>, J. Cao, Z. Shi, ... , W. Ouyang"
+    highlight: "Core contributor to the 2D image and 3D point-cloud instruction-tuning dataset, modality-extensible MLLM training framework, and open-source evaluation benchmark (~320+ GitHub stars)."
+    image: "/images/editorial/lamm.jpg"
+    image_alt: "Warm editorial illustration of 2D frames and 3D point clouds converging through a prism"
+    detail_url: "/publication/2023-06-18-LAMM"
+    links:
+      - label: "Paper"
+        url: "https://arxiv.org/abs/2306.06687"
+      - label: "Code"
+        url: "https://github.com/OpenGVLab/LAMM"
+      - label: "Dataset"
+        url: "https://huggingface.co/datasets/openlamm/LAMM_Dataset"
+      - label: "Models"
+        url: "https://huggingface.co/openlamm/models"
+
+open_source:
+  - name: "OpenGVLab/LAMM"
+    badge: "320+ ★"
+    description: "Extensible 2D & 3D MLLM training framework, instruction datasets, and evaluation suite."
+    url: "https://github.com/OpenGVLab/LAMM"
+  - name: "EarthLink Copilot"
+    badge: "Live Demo"
+    description: "Interactive self-evolving climate-science agent with literature/experience RAG."
+    url: "https://earthlink.intern-ai.org.cn/"
+  - name: "wangjiongw/FreeMan_API"
+    badge: "11M Frames"
+    description: "Multi-view 3D human pose toolkit, calibration utilities, and HuggingFace dataset."
+    url: "https://github.com/wangjiongw/FreeMan_API"
+  - name: "vLLM & Community OSS"
+    badge: "Infra PRs"
+    description: "Open-source recipes and inference ecosystem contributions (incl. vllm-project/recipes)."
+    url: "https://github.com/wangjiongw"
 
 service:
-  - "Conference reviewer for CVPR, ICML, and ICLR."
-  - "Journal reviewer for TCSVT and TOMM."
+  - "Conference Reviewer: CVPR, ICML, ICLR"
+  - "Journal Reviewer: IEEE TCSVT, ACM TOMM"
 
 contact:
-  address: "701, Yunjin Road, Xuhui District, Shanghai, China"
   emails:
     - "wangjiong@pjlab.org.cn"
     - "jiongwang23@m.fudan.edu.cn"
