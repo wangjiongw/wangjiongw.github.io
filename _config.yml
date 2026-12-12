@@ -7,10 +7,10 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "Jiong WANG's Page"
-title_separator          : "-"
-name                     : &name "Jiong WANG"
-description              : &description "Ph.D. student in multimodal AI, vision-language systems, and AI4Earth"
+title                    : "Jiong Wang"
+title_separator          : "—"
+name                     : &name "Jiong Wang"
+description              : &description "Ph.D. candidate in agentic systems, multimodal foundation models, and real-world benchmarks (Fudan University & Shanghai AI Lab)."
 url                      : https://wangjiongw.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "wangjiongw.github.io"
@@ -73,22 +73,24 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               : false # false (default), "google", "custom"
   google:
     tracking_id          :
 
 
 # Site Author
 author:
-  name             : "Jiong WANG"
+  name             : "Jiong Wang"
   avatar           : "portrait_wj.jpg"
-  bio              : "PhD Student @ Fudan University & Shanghai AI Lab"
+  bio              : "Ph.D. Candidate @ Fudan University & Shanghai AI Lab"
   location         : "Shanghai, China"
   employer         :
+  cv_pdf           : # e.g. "/files/Jiong_Wang_CV.pdf" (auto-detected if placed in files/Jiong_Wang_CV.pdf)
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=0dbY4wUAAAAJ"
   email            : wangjiong@pjlab.org.cn
-  researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
+  personal_email   : # TODO: add a long-term personal email (e.g. Gmail) for post-graduation contact
+  researchgate     :
   uri              :
   bitbucket        :
   codepen          :
@@ -100,13 +102,13 @@ author:
   google_plus      :
   keybase          :
   instagram        :
-  impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
+  impactstory      :
   lastfm           :
-  linkedin         :
+  linkedin         : # TODO: add LinkedIn handle (e.g. "jiong-wang-...")
   orcid            : "https://orcid.org/0000-0003-3676-2544"
   pinterest        :
   soundcloud       :
-  stackoverflow    : # http://stackoverflow.com/users/123456/username
+  stackoverflow    :
   steam            :
   tumblr           :
   twitter          : "jiong_wang12762"
@@ -131,6 +133,17 @@ exclude:
   - .omx
   - .sass-cache
   - CHANGELOG
+  - CHANGELOG.md
+  - CONTRIBUTING.md
+  - DEVELOPMENT.md
+  - README.md
+  - bin
+  - markdown_generator
+  - images/institutions/README.md
+  - .auto-claude-security.json
+  - .auto-claude-status
+  - .claude_settings.json
+  - .playwright-mcp
   - Capfile
   - Gemfile
   - Gruntfile.js
@@ -177,20 +190,12 @@ kramdown:
 # Collections
 collections:
   teaching:
-    output: true
-    permalink: /:collection/:path/
+    output: false
   publications:
     output: true
     permalink: /:collection/:path/
   projects:
-    output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
-    output: true
-    permalink: /:collection/:path/
+    output: false
 
 
 # Defaults
@@ -268,24 +273,19 @@ sass:
 permalink: /:categories/:title/
 # paginate: 5 # amount of posts to show
 # paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: Asia/Shanghai
 
 
 # Plugins
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
   - jekyll-redirect-from
   - jekyll-include-cache
 # mimic GitHub Pages with --safe
 whitelist:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
+  - jekyll-redirect-from
+  - jekyll-include-cache
 
 
 # Archives
