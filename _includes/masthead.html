@@ -1,28 +1,75 @@
 {% include base_path %}
 
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg">
-            <a class="site-brand" href="{{ base_path }}/">
-              <img class="site-brand__mark" src="{{ base_path }}/images/brand/wang-cat-mark-64.png" width="32" height="32" alt="" aria-hidden="true">
-              <span>{{ site.title }}</span>
+<header class="er-header" role="banner">
+  <div class="er-container er-header__inner">
+    <a class="er-brand" href="{{ base_path }}/" aria-label="{{ site.name }} — Home">
+      {% include brand-mark.html %}
+      <span class="er-brand__name">{{ site.name }}</span>
+    </a>
+
+    <nav class="er-nav" aria-label="Primary navigation">
+      <ul class="er-nav__list">
+        {% for link in site.data.navigation.main %}
+          {% assign is_active = false %}
+          {% if link.url == "/" and page.url == "/" %}
+            {% assign is_active = true %}
+          {% elsif link.url != "/" and page.url contains link.url %}
+            {% assign is_active = true %}
+          {% elsif link.url == "/research/" and page.collection == "publications" %}
+            {% assign is_active = true %}
+          {% endif %}
+          <li>
+            <a class="er-nav__link{% if is_active %} is-active{% endif %}"
+               href="{{ link.url | prepend: base_path }}"
+               {% if is_active %}aria-current="page"{% endif %}>
+              {{ link.title }}
             </a>
           </li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="er-header__controls">
+      <button type="button" class="er-icon-btn" data-theme-toggle aria-label="Toggle color theme" title="Switch light / dark theme">
+        <svg class="er-icon er-icon--sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="er-icon er-icon--moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="er-icon-btn er-menu-toggle" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg class="er-icon er-icon--menu" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="er-icon er-icon--close" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
     </div>
   </div>
-</div>
+
+  <nav id="mobile-nav" class="er-mobile-nav" aria-label="Mobile navigation" hidden>
+    <div class="er-container">
+      <ul>
+        {% for link in site.data.navigation.main %}
+          {% assign is_active = false %}
+          {% if link.url == "/" and page.url == "/" %}
+            {% assign is_active = true %}
+          {% elsif link.url != "/" and page.url contains link.url %}
+            {% assign is_active = true %}
+          {% endif %}
+          <li>
+            <a class="er-mobile-nav__link{% if is_active %} is-active{% endif %}"
+               href="{{ link.url | prepend: base_path }}"
+               {% if is_active %}aria-current="page"{% endif %}>
+              {{ link.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </nav>
+</header>

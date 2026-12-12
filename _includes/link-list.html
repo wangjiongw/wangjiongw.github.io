@@ -1,23 +1,13 @@
 {% assign links = include.links %}
-{% assign link_limit = links.size %}
-{% if include.limit %}
-  {% assign link_limit = 3 %}
-{% endif %}
-{% if links %}
-  <p class="card-links" aria-label="{{ include.label | default: 'Links' }}">
-    {% for link in links limit:link_limit %}
-      <a class="card-link card-link--{{ link.type | default: 'link' }}" href="{{ link.url }}">
-        {% case link.type %}
-          {% when 'paper' %}<span aria-hidden="true">📄</span>
-          {% when 'project' %}<span aria-hidden="true">↗</span>
-          {% when 'code' %}<span aria-hidden="true">⌘</span>
-          {% when 'data' %}<span aria-hidden="true">▣</span>
-          {% when 'demo' %}<span aria-hidden="true">▶</span>
-          {% when 'model' %}<span aria-hidden="true">◇</span>
-          {% else %}<span aria-hidden="true">•</span>
-        {% endcase %}
-        {{ link.label }}
+{% if links and links.size > 0 %}
+  <div class="er-link-row" aria-label="{{ include.label | default: 'Resources' }}">
+    {% for link in links %}
+      <a class="er-pill-link er-pill-link--{{ link.type | default: 'link' }}" href="{{ link.url }}" target="_blank" rel="noopener">
+        <span>{{ link.label }}</span>
+        <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 11L11 5M6 5h5v5"></path>
+        </svg>
       </a>
     {% endfor %}
-  </p>
+  </div>
 {% endif %}

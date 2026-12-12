@@ -1,6 +1,6 @@
 {
-  "name": "Jiong WANG's Page",
-  "short_name": "Jiong WANG",
+  "name": "Jiong Wang",
+  "short_name": "Jiong Wang",
   "icons": [
     {
       "src": "/images/brand/wang-cat-app-192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#f7fafb",
-  "background_color": "#f7fafb",
+  "theme_color": "#faf8f4",
+  "background_color": "#faf8f4",
   "display": "standalone"
 }

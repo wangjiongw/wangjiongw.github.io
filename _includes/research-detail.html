@@ -1,9 +1,9 @@
 {% include base_path %}
 {% assign item = include.item | default: page %}
 {% if item.collection == "projects" or item.collection == "publications" %}
-  <aside class="research-detail" aria-label="Research summary">
+  <aside class="er-detail-box" aria-label="Research summary">
     {% if item.thumbnail or item.video %}
-      <div class="research-detail__media">
+      <div class="er-detail-box__media">
         {% if item.video %}
           <video controls preload="metadata" {% if item.thumbnail %}poster="{{ item.thumbnail | prepend: base_path }}"{% endif %}>
             <source src="{{ item.video | prepend: base_path }}" type="video/mp4">
@@ -13,28 +13,30 @@
         {% endif %}
       </div>
     {% endif %}
-    <div class="research-detail__body">
-      <p class="research-detail__meta">
-        {% if item.venue %}<span>{{ item.venue }}</span>{% endif %}
-        {% if item.date %}<span>{{ item.date | date: "%Y" }}</span>{% endif %}
-        {% if item.topic %}<span>{{ item.topic }}</span>{% endif %}
-      </p>
-      {% if item.one_liner %}<p class="research-detail__lead">{{ item.one_liner }}</p>{% endif %}
-      {% if item.authors %}<p><strong>Authors:</strong> {% include author-list.html authors=item.authors %}</p>{% endif %}
-      {% if item.role %}<p><strong>My role:</strong> {{ item.role }}</p>{% endif %}
+
+    <div class="er-detail-box__body">
+      {% if item.authors %}
+        <p class="er-detail-box__row"><strong>Authors:</strong> {% include author-list.html authors=item.authors %}</p>
+      {% endif %}
+      {% if item.role %}
+        <p class="er-detail-box__row"><strong>My role:</strong> {{ item.role }}</p>
+      {% endif %}
       {% if item.metrics %}
-        <ul class="research-metrics" aria-label="Highlights">
+        <ul class="er-metric-chips" aria-label="Highlights">
           {% for metric in item.metrics %}
             <li>{{ metric }}</li>
           {% endfor %}
         </ul>
       {% endif %}
-      {% include link-list.html links=item.links label="Research links" %}
-      {% if item.collection == "projects" and item.publication %}
-        <p class="research-detail__crosslink"><a href="{{ item.publication | prepend: base_path }}">Related publication</a></p>
-      {% elsif item.collection == "publications" and item.project %}
-        <p class="research-detail__crosslink"><a href="{{ item.project | prepend: base_path }}">Related project</a></p>
-      {% endif %}
+
+      <div class="er-detail-box__actions">
+        {% include link-list.html links=item.links label="Research links" %}
+        {% if item.collection == "projects" and item.publication %}
+          <a class="er-pill-link er-pill-link--internal" href="{{ item.publication | prepend: base_path }}">Publication Record</a>
+        {% elsif item.collection == "publications" and item.project %}
+          <a class="er-pill-link er-pill-link--internal" href="{{ item.project | prepend: base_path }}">Project Overview</a>
+        {% endif %}
+      </div>
     </div>
   </aside>
 {% endif %}

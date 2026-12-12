@@ -1,24 +1,35 @@
 {% include base_path %}
+{% assign home = site.data.home %}
 
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-    {% if site.twitter.username %}
-      <li><a href="https://twitter.com/{{ site.twitter.username }}"><i class="fab fa-twitter-square" aria-hidden="true"></i> Twitter</a></li>
-    {% endif %}
-    {% if site.facebook.username %}
-      <li><a href="https://facebook.com/{{ site.facebook.username }}"><i class="fab fa-facebook-square" aria-hidden="true"></i> Facebook</a></li>
-    {% endif %}
-    {% if site.author.github %}
-      <li><a href="http://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
-    {% endif %}
-    {% if site.author.bitbucket %}
-      <li><a href="http://bitbucket.org/{{ site.author.bitbucket }}"><i class="fab fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
-    {% endif %}
-    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-  </ul>
-</div>
+<footer class="er-footer" role="contentinfo">
+  <div class="er-container er-footer__inner">
+    <div class="er-footer__info">
+      <p class="er-footer__name">
+        {% include brand-mark.html size="sm" %}
+        <strong>{{ site.name }}</strong>
+        <span class="er-footer__sep" aria-hidden="true">·</span>
+        <span>{{ site.author.location }}</span>
+      </p>
+      <p class="er-footer__contact">
+        {% if site.author.personal_email and site.author.personal_email != "" %}
+          <a href="mailto:{{ site.author.personal_email }}">{{ site.author.personal_email }}</a>
+          <span class="er-footer__sep" aria-hidden="true">/</span>
+        {% endif %}
+        {% for email in home.contact.emails %}
+          <a href="mailto:{{ email }}">{{ email }}</a>{% unless forloop.last %}<span class="er-footer__sep" aria-hidden="true">/</span>{% endunless %}
+        {% endfor %}
+      </p>
+    </div>
 
-<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+    <div class="er-footer__meta">
+      <div class="er-footer__links">
+        {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Scholar</a>{% endif %}
+        {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        {% if site.author.linkedin and site.author.linkedin != "" %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        {% if site.author.orcid %}<a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
+        {% if site.author.twitter %}<a href="https://x.com/{{ site.author.twitter }}" target="_blank" rel="noopener">X</a>{% endif %}
+      </div>
+      <p class="er-footer__copy">&copy; {{ site.time | date: '%Y' }} {{ site.name }} · <a href="#top">Back to top &uarr;</a></p>
+    </div>
+  </div>
+</footer>

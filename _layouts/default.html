@@ -11,21 +11,17 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body class="er-body{% if page.url == '/' %} er-body--home{% endif %}">
+    <a class="er-skip-link" href="#main-content">Skip to content</a>
 
-    {% include browser-upgrade.html %}
     {% include masthead.html %}
 
-    {{ content }}
+    <main id="main-content" class="er-main" role="main">
+      {{ content }}
+    </main>
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
+    {% include footer.html %}
 
     {% include scripts.html %}
-
   </body>
 </html>

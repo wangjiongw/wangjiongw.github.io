@@ -1,0 +1,10 @@
+{% assign cv_pdf_url = "" %}
+{% if site.author.cv_pdf and site.author.cv_pdf != "" %}
+  {% assign cv_pdf_url = site.author.cv_pdf %}
+{% else %}
+  {% for file in site.static_files %}
+    {% if file.path == "/files/Jiong_Wang_CV.pdf" %}
+      {% assign cv_pdf_url = file.path %}
+    {% endif %}
+  {% endfor %}
+{% endif %}

@@ -1,40 +1,65 @@
 {% include base_path %}
 {% assign publication = include.publication | default: post %}
-<article class="publication-card{% if include.compact %} publication-card--compact{% endif %}{% if publication.selected %} publication-card--selected{% endif %}">
-  <div class="publication-card__header">
-    {% if publication.icon and include.compact != true %}<span class="publication-card__icon" aria-hidden="true">{{ publication.icon }}</span>{% endif %}
-    <div>
-      <p class="publication-card__meta">
-        {% if publication.venue %}<span>{{ publication.venue }}</span>{% endif %}
-        {% if publication.date %}<span>{{ publication.date | date: "%Y" }}</span>{% endif %}
-        {% if publication.topic and include.compact != true %}<span>{{ publication.topic }}</span>{% endif %}
-      </p>
-      <h3 class="publication-card__title">
-        <a href="{{ publication.url | prepend: base_path }}">{% if include.compact and publication.short_title %}{{ publication.short_title }}{% else %}{{ publication.title }}{% endif %}</a>
-      </h3>
-    </div>
-    {% if publication.badge and include.compact != true %}<span class="publication-card__badge">{{ publication.badge }}</span>{% endif %}
+{% if publication.year %}{% assign display_year = publication.year %}{% else %}{% assign display_year = publication.date | date: "%Y" %}{% endif %}
+{% assign bib_id = "bib-" | append: publication.short_title | default: publication.title | slugify %}
+<article class="er-pub-item"
+         data-category="{{ publication.category | default: 'other' }}"
+         data-core="{% if publication.lead_or_core %}true{% else %}false{% endif %}"
+         data-year="{{ display_year }}">
+  <div class="er-pub-item__year" aria-label="Publication year">
+    <span>{{ display_year }}</span>
   </div>
-  {% if publication.one_liner %}
-    <p class="publication-card__excerpt">{{ publication.one_liner }}</p>
-  {% elsif publication.excerpt and include.compact != true %}
-    <p class="publication-card__excerpt">{{ publication.excerpt | markdownify | strip_html }}</p>
-  {% endif %}
-  {% if publication.authors and include.compact != true %}
-    <p class="publication-card__authors">{% include author-list.html authors=publication.authors %}</p>
-  {% endif %}
-  {% if publication.role and include.compact != true %}
-    <p class="publication-card__contribution">{{ publication.role }}</p>
-  {% endif %}
-  {% if publication.metrics and include.compact != true %}
-    <ul class="research-metrics" aria-label="Publication highlights">
-      {% for metric in publication.metrics %}
-        <li>{{ metric }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-  {% include link-list.html links=publication.links label="Publication links" limit=include.compact %}
-  {% if publication.project and include.compact != true %}
-    <p class="publication-card__crosslink"><a href="{{ publication.project | prepend: base_path }}">Related project</a></p>
-  {% endif %}
+
+  <div class="er-pub-item__content">
+    <div class="er-pub-item__head">
+      <span class="er-venue-badge{% if publication.venue contains 'CVPR' or publication.venue contains 'NeurIPS' or publication.venue contains 'ECCV' %} er-venue-badge--accent{% endif %}">{{ publication.venue }}</span>
+      {% if publication.topic %}<span class="er-meta-topic">{{ publication.topic }}</span>{% endif %}
+      {% if publication.lead_or_core %}<span class="er-core-pill">Lead / Core</span>{% endif %}
+    </div>
+
+    <h3 class="er-pub-item__title">
+      <a href="{{ publication.url | prepend: base_path }}">{{ publication.title }}</a>
+    </h3>
+
+    {% if publication.authors %}
+      <p class="er-pub-item__authors">{% include author-list.html authors=publication.authors %}</p>
+    {% endif %}
+
+    {% if publication.one_liner %}
+      <p class="er-pub-item__liner">{{ publication.one_liner }}</p>
+    {% endif %}
+
+    {% if publication.role and include.show_role != false %}
+      <p class="er-pub-item__role"><strong>Contribution:</strong> {{ publication.role }}</p>
+    {% endif %}
+
+    <div class="er-pub-item__actions">
+      {% include link-list.html links=publication.links label="Publication links" %}
+
+      {% if publication.project %}
+        <a class="er-pill-link er-pill-link--internal" href="{{ publication.project | prepend: base_path }}">Details</a>
+      {% endif %}
+
+      {% if publication.bibtex %}
+        <button type="button"
+                class="er-pill-link er-pill-link--action"
+                data-bibtex-toggle="{{ bib_id }}"
+                aria-expanded="false"
+                aria-controls="{{ bib_id }}">
+          BibTeX
+        </button>
+        <button type="button"
+                class="er-pill-link er-pill-link--action"
+                data-copy-bibtex="{{ publication.bibtex | strip | escape }}">
+          Copy Cite
+        </button>
+      {% endif %}
+    </div>
+
+    {% if publication.bibtex %}
+      <div id="{{ bib_id }}" class="er-bibtex-drawer" hidden>
+        <pre class="er-bibtex-code"><code>{{ publication.bibtex | strip | escape }}</code></pre>
+      </div>
+    {% endif %}
+  </div>
 </article>

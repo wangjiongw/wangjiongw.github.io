@@ -4,90 +4,57 @@ layout: default
 
 {% include base_path %}
 
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html %}
-{% endif %}
+<div class="er-container er-page-shell">
+  {% if page.collection == "publications" or page.collection == "projects" %}
+    <nav class="er-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | prepend: base_path }}">Home</a>
+      <span aria-hidden="true">/</span>
+      {% if page.collection == "publications" %}
+        <a href="{{ '/research/' | prepend: base_path }}">Research</a>
+      {% endif %}
+      <span aria-hidden="true">/</span>
+      <span>{{ page.short_title | default: page.title }}</span>
+    </nav>
+  {% endif %}
 
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
-
-<div id="main" role="main">
-  {% include sidebar.html %}
-
-  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+  <article class="er-article" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
-    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
 
-    <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-        <header>
-          {% if page.title and page.show_title != false %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
-            <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
-          {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
+    {% if page.title and page.show_title != false %}
+      <header class="er-article__header">
+        {% if page.collection == "publications" or page.collection == "projects" %}
+          <p class="er-eyebrow">
+            {% if page.venue %}<span>{{ page.venue }}</span>{% endif %}
+            {% if page.year %}<span>{{ page.year }}</span>{% elsif page.date %}<span>{{ page.date | date: "%Y" }}</span>{% endif %}
+            {% if page.topic %}<span>{{ page.topic }}</span>{% endif %}
+          </p>
         {% endif %}
-        
-        {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.collection == 'publications' and page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.collection == 'projects' and page.status and page.date %}
-          <p>{{ page.status }}, {{ page.date | default: "1900-01-01" | date: "%Y" }}</p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+        <h1 class="er-article__title" itemprop="headline">{{ page.title }}</h1>
+        {% if page.one_liner %}
+          <p class="er-article__lead">{{ page.one_liner }}</p>
         {% endif %}
-        
-             
-        {% if page.citation and page.citation != "" and page.paperurl %}
-          <p>Recommended citation: {{ page.citation }} <a href="{{ page.paperurl }}"><u>{{ page.paperurl }}</u></a></p>
-        {% elsif page.citation and page.citation != "" %}
-          <p>Recommended citation: {{ page.citation }} </p>
-        {% endif %}
-    
-        </header>
-      {% endunless %}
+      </header>
+    {% endif %}
 
-      <section class="page__content" itemprop="text">
-        {% include research-detail.html item=page %}
-        {{ content }}
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
-      </section>
+    {% if page.collection == "publications" or page.collection == "projects" %}
+      {% include research-detail.html item=page %}
+    {% endif %}
 
-      <footer class="page__meta">
-        {% if site.data.ui-text[site.locale].meta_label %}
-          <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
-        {% endif %}
-        {% include page__taxonomy.html %}
-      </footer>
-
-      {% if page.share %}{% include social-share.html %}{% endif %}
-
-      {% include post_pagination.html %}
+    <div class="er-prose" itemprop="text">
+      {{ content }}
     </div>
 
-    {% if site.comments.provider and page.comments %}
-      {% include comments.html %}
+    {% if page.bibtex %}
+      <section class="er-bibtex-section" aria-labelledby="bibtex-heading">
+        <div class="er-bibtex-section__head">
+          <h2 id="bibtex-heading">Citation</h2>
+          <button type="button" class="er-btn er-btn--subtle er-btn--sm" data-copy-bibtex="{{ page.bibtex | strip | escape }}">
+            Copy BibTeX
+          </button>
+        </div>
+        <pre class="er-bibtex-code"><code>{{ page.bibtex | strip | escape }}</code></pre>
+      </section>
     {% endif %}
   </article>
-
-  {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      {% endif %}
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
-      </div>
-    </div>
-  {% endif %}
 </div>

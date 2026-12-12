@@ -1,104 +1,212 @@
 {% include base_path %}
+{% include cv-pdf-url.html %}
 {% assign home = site.data.home %}
 
-<section class="academic-home__hero" aria-labelledby="home-heading">
-  <div class="academic-home__hero-copy">
-    <h1 id="home-heading">{{ home.intro.headline }}</h1>
-    <p class="academic-home__summary">{{ home.intro.summary }}</p>
-    <ul class="academic-home__keywords" aria-label="Research keywords">
-      {% for keyword in home.intro.keywords %}
-        <li>{{ keyword }}</li>
-      {% endfor %}
-    </ul>
-    <p class="academic-home__cta-row">
-      {% for cta in home.intro.ctas %}
-        <a class="academic-home__cta" href="{% if cta.url contains '://' %}{{ cta.url }}{% else %}{{ cta.url | prepend: base_path }}{% endif %}">{{ cta.label }}</a>
-      {% endfor %}
-    </p>
-  </div>
-  <div class="academic-home__metric-grid" aria-label="Research highlights">
-    {% for metric in home.intro.metrics %}
-      <article class="academic-home__metric">
-        <span class="academic-home__icon" aria-hidden="true">{{ metric.icon }}</span>
-        <strong>{{ metric.label }}</strong>
-        <span>{{ metric.value }}</span>
-      </article>
-    {% endfor %}
-  </div>
-</section>
+<div id="top" class="er-home-wrap">
+  <!-- 1. Editorial Hero -->
+  <section class="er-hero-band" aria-labelledby="home-title">
+    <div class="er-container">
+      <div class="er-hero er-reveal">
+        <div class="er-hero__copy">
+          {% if home.status.active %}
+            <div class="er-status-pill" role="status">
+              <span class="er-status-pill__dot" aria-hidden="true"></span>
+              <span class="er-status-pill__badge">{{ home.status.badge }}</span>
+              <span class="er-status-pill__sep" aria-hidden="true">·</span>
+              <span class="er-status-pill__text">{{ home.status.text }}</span>
+            </div>
+          {% endif %}
 
-<section class="academic-home__section" aria-labelledby="projects-heading">
-  <div class="academic-home__section-title-row">
-    <div>
-      <h2 id="projects-heading">Featured Projects</h2>
-    </div>
-    <a href="{{ '/projects/' | prepend: base_path }}">All projects</a>
-  </div>
-  {% assign featured_projects = site.projects | where: "featured", true | sort: "date" | reverse %}
-  <div class="academic-home__card-list">
-    {% for project in featured_projects %}
-      {% include project-card.html project=project compact=true %}
-    {% endfor %}
-  </div>
-</section>
+          <h1 id="home-title" class="er-hero__name">{{ home.intro.name }}</h1>
+          <p class="er-hero__statement">{{ home.intro.statement }}</p>
 
-<section class="academic-home__section" aria-labelledby="publications-heading">
-  <div class="academic-home__section-title-row">
-    <div>
-      <h2 id="publications-heading">Selected Publications</h2>
-    </div>
-    <a href="{{ '/publications/' | prepend: base_path }}">All publications</a>
-  </div>
-  {% assign selected_publications = site.publications | where: "selected", true | sort: "date" | reverse %}
-  <div class="academic-home__compact-list">
-    {% for publication in selected_publications limit:5 %}
-      {% include publication-card.html publication=publication compact=true %}
-    {% endfor %}
-  </div>
-</section>
+          <div class="er-hero__about">
+            {% for paragraph in home.intro.about %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
 
-<section class="academic-home__section academic-home__section--compact" aria-labelledby="bio-heading">
-  <h2 id="bio-heading">Biography</h2>
-  {% for paragraph in home.bio limit:2 %}
-    <p>{{ paragraph }}</p>
-  {% endfor %}
-</section>
+          {% if home.intro.topics %}
+            <div class="er-topic-pills" role="toolbar" aria-label="Highlight works by research area">
+              <span class="er-topic-pills__label">Focus:</span>
+              {% for topic in home.intro.topics %}
+                <button type="button" class="er-topic-pill" data-highlight-topic="{{ topic.filter }}" aria-pressed="false">
+                  {{ topic.label }}
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
 
-<section class="academic-home__section" aria-labelledby="focus-heading">
-  <h2 id="focus-heading">Research Focus</h2>
-  <div class="academic-home__pillar-list">
-    {% for pillar in home.research_pillars %}
-      <article class="academic-home__pillar">
-        <div class="academic-home__card-head">
-          <span class="academic-home__icon" aria-hidden="true">{{ pillar.icon }}</span>
-          <p class="academic-home__pillar-related">{{ pillar.related }}</p>
+          <div class="er-hero__actions">
+            {% if cv_pdf_url != "" %}
+              <a class="er-btn er-btn--primary" href="{{ cv_pdf_url | prepend: base_path }}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 16.5h12"></path></svg>
+                Download CV
+              </a>
+              <a class="er-btn er-btn--ghost" href="{{ '/cv/' | prepend: base_path }}">Web CV</a>
+            {% else %}
+              <a class="er-btn er-btn--primary" href="{{ '/cv/' | prepend: base_path }}">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h5.5L15.5 6.5V17a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z"></path><path d="M11 2.5v4h4M8 10h4M8 13h4"></path></svg>
+                CV
+              </a>
+            {% endif %}
+
+            <a class="er-btn er-btn--ghost" href="mailto:{{ site.author.personal_email | default: site.author.email }}">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"></rect><path d="M3.5 6l6.5 4.8L16.5 6"></path></svg>
+              Email
+            </a>
+
+            {% if site.author.googlescholar %}
+              <a class="er-social-pill" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L2 7.5 10 12l8-4.5L10 3z"></path><path d="M5 9.5v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V9.5"></path></svg>
+                Scholar
+              </a>
+            {% endif %}
+            {% if site.author.github %}
+              <a class="er-social-pill" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.35c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 10 2z" clip-rule="evenodd"></path></svg>
+                GitHub
+              </a>
+            {% endif %}
+            {% if site.author.linkedin and site.author.linkedin != "" %}
+              <a class="er-social-pill" href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2.5"></rect><path d="M7 9v5M7 6.5v.01M10.5 14v-3.2a1.8 1.8 0 0 1 3.6 0V14"></path></svg>
+                LinkedIn
+              </a>
+            {% endif %}
+            {% if site.author.orcid %}
+              <a class="er-social-pill" href="{{ site.author.orcid }}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M7.5 8.5v4.5M7.5 6.8v.1M10 8.5h1.8a2.25 2.25 0 0 1 0 4.5H10V8.5z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                ORCID
+              </a>
+            {% endif %}
+          </div>
         </div>
-        <h3>{{ pillar.title }}</h3>
-        <p>{{ pillar.description }}</p>
-      </article>
-    {% endfor %}
-  </div>
-</section>
 
-<section class="academic-home__section" aria-labelledby="experience-heading">
-  <h2 id="experience-heading">Research Trajectory</h2>
-  <div class="academic-home__timeline">
-    {% for item in home.experience %}
-      <article>
-        <p class="academic-home__period">{{ item.period }}</p>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.detail }}</p>
-      </article>
-    {% endfor %}
-  </div>
-</section>
+        <aside class="er-hero__aside" aria-label="Portrait">
+          <figure class="er-portrait-frame">
+            <img src="{{ base_path }}/images/{{ site.author.avatar }}" alt="Portrait of {{ site.name }}" width="224" height="264" decoding="async">
+            <figcaption class="er-portrait-frame__cap">
+              <span>Shanghai, China</span>
+            </figcaption>
+          </figure>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-<section class="academic-home__section academic-home__section--compact" aria-labelledby="contact-heading">
-  <h2 id="contact-heading">Contact</h2>
-  <p>Address: {{ home.contact.address }}</p>
-  <p>Email:
-    {% for email in home.contact.emails %}
-      <a href="mailto:{{ email }}">{{ email }}</a>{% unless forloop.last %} / {% endunless %}
-    {% endfor %}
-  </p>
-</section>
+  <!-- 2. Minimalist Affiliation Strip -->
+  {% if home.affiliations %}
+    <section class="er-affil-bar" aria-label="Research affiliations and experience">
+      <div class="er-container er-affil-bar__inner">
+        <span class="er-affil-bar__label">Experience &amp; Labs</span>
+        <div class="er-affil-bar__logos">
+          {% for org in home.affiliations %}
+            <span class="er-affil-item er-affil-item--{{ org.style }}" title="{{ org.name }}">
+              <img src="{{ org.logo | prepend: base_path }}" alt="{{ org.name }}" loading="lazy" decoding="async">
+            </span>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <div class="er-container er-home">
+    <!-- 3. Editorial News Ledger (Borderless Hairlines) -->
+    {% if home.news and home.news.size > 0 %}
+      <section class="er-section er-reveal er-reveal--delay-1" aria-labelledby="news-heading">
+        <div class="er-section__head er-section__head--tight">
+          <h2 id="news-heading" class="er-section__title">News</h2>
+        </div>
+        <ol class="er-news-ledger">
+          {% for item in home.news %}
+            <li class="er-news-ledger__row">
+              <time class="er-news-ledger__date">{{ item.date }}</time>
+              <p class="er-news-ledger__text">
+                {{ item.text }}
+                {% if item.link_url %}
+                  <a class="er-inline-link"
+                     href="{% if item.link_url contains '://' %}{{ item.link_url }}{% else %}{{ item.link_url | prepend: base_path }}{% endif %}"
+                     {% if item.link_url contains '://' %}target="_blank" rel="noopener"{% endif %}>
+                    {{ item.link_label | default: "Link" }} &nearr;
+                  </a>
+                {% endif %}
+              </p>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+
+    <!-- 4. Selected Works (Editorial Paper-Blended Illustrations + Ownership Copy) -->
+    <section class="er-section er-reveal er-reveal--delay-2" aria-labelledby="works-heading" id="selected-works">
+      <div class="er-section__head">
+        <div>
+          <h2 id="works-heading" class="er-section__title">Selected Works</h2>
+          <p class="er-section__hint">Flagship research across agentic knowledge orchestration, multimodal LLMs, and real-world 3D perception.</p>
+        </div>
+        <a class="er-section__more" href="{{ '/research/' | prepend: base_path }}">All {{ site.publications.size }} papers &rarr;</a>
+      </div>
+
+      <div class="er-works-stream">
+        {% for work in home.selected_works %}
+          <article class="er-editorial-work" data-work-category="{{ work.category }}">
+            <a class="er-editorial-work__art" href="{{ work.detail_url | prepend: base_path }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ work.image | prepend: base_path }}" alt="{{ work.image_alt }}" width="480" height="300" loading="lazy" decoding="async">
+            </a>
+
+            <div class="er-editorial-work__body">
+              <div class="er-editorial-work__meta">
+                <span class="er-venue-badge{% if work.venue_accent %} er-venue-badge--accent{% endif %}">{{ work.venue }}</span>
+                <span class="er-role-note">{{ work.role_badge }}</span>
+              </div>
+
+              <h3 class="er-editorial-work__title">
+                <a href="{{ work.detail_url | prepend: base_path }}">
+                  <span class="er-editorial-work__short">{{ work.title }}</span>
+                  <span class="er-editorial-work__sep" aria-hidden="true"> — </span>
+                  <span class="er-editorial-work__sub">{{ work.subtitle }}</span>
+                </a>
+              </h3>
+
+              <p class="er-editorial-work__authors">{{ work.short_authors }}</p>
+              <p class="er-editorial-work__highlight">{{ work.highlight }}</p>
+
+              <div class="er-editorial-work__links">
+                {% for link in work.links %}
+                  <a class="er-text-link" href="{{ link.url }}" target="_blank" rel="noopener">
+                    {{ link.label }}<span aria-hidden="true"> &nearr;</span>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 5. Open Source & Engineering Highlights -->
+    {% if home.open_source %}
+      <section class="er-section" aria-labelledby="oss-heading">
+        <div class="er-section__head">
+          <div>
+            <h2 id="oss-heading" class="er-section__title">Open Source &amp; Systems</h2>
+          </div>
+          <a class="er-section__more" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">github.com/{{ site.author.github }} &nearr;</a>
+        </div>
+
+        <div class="er-oss-grid">
+          {% for repo in home.open_source %}
+            <a class="er-oss-card" href="{{ repo.url }}" target="_blank" rel="noopener">
+              <div class="er-oss-card__top">
+                <strong class="er-oss-card__name">{{ repo.name }}</strong>
+                <span class="er-oss-card__badge">{{ repo.badge }}</span>
+              </div>
+              <p class="er-oss-card__desc">{{ repo.description }}</p>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</div>
